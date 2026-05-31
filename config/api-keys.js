@@ -1,7 +1,7 @@
 // API Configuration
 // Replace these with your actual API keys
 const API_KEYS = {
-    GEMINI: 'AIzaSyDuprbGf6yj9586C5jzr1p87oxrWBA8fiQ'
+    GEMINI: 'YOUR_GEMINI_API_KEY'
 };
 
 // Export for use in other files
