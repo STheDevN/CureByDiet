@@ -31,44 +31,94 @@
     </nav>
 
     <main class="container">
-        <h1>CureByDiet: Symptom Analyzer</h1>
-        <p class="subtitle">Tap all symptoms you're experiencing below to get weighted condition matches, tailored diet plans, and lifestyle recommendations.</p>
+        <header class="analyzer-header">
+            <span class="eyebrow"><i class="fas fa-stethoscope" aria-hidden="true"></i> Interactive Health Assessment</span>
+            <h1>Symptom Analyzer</h1>
+            <p class="subtitle">Search in everyday words, pick a quick preset, or tap symptoms by body system. We'll preview your top matches live as you select.</p>
+        </header>
 
         <form id="symptomForm" novalidate>
-            <div class="search-row">
-                <div class="search-box">
-                    <i class="fas fa-search" aria-hidden="true"></i>
-                    <input type="search" id="symptomSearch" placeholder="Search symptoms (e.g., fever, cough, headache)..." aria-label="Search symptoms">
+            <!-- Smart Search Bar -->
+            <div class="search-section">
+                <div class="search-row">
+                    <div class="search-box">
+                        <i class="fas fa-search search-icon" aria-hidden="true"></i>
+                        <input
+                            type="text"
+                            id="symptomSearch"
+                            placeholder="Try &quot;tired&quot;, &quot;stomach ache&quot;, &quot;cough&quot;, &quot;dizzy&quot;, &quot;burning pee&quot;..."
+                            aria-label="Search symptoms using everyday terms"
+                            autocomplete="off"
+                        >
+                        <button type="button" id="clearSearchBtn" class="clear-search-btn" aria-label="Clear search" style="display: none;">
+                            <i class="fas fa-times" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                    <span class="shortcut-hint" aria-hidden="true">Press <kbd>/</kbd> to search</span>
                 </div>
-                <span id="selectedCountBadge" class="count-badge" aria-live="polite">0 selected</span>
+                <div id="searchTip" class="search-tip" aria-live="polite" style="display: none;"></div>
             </div>
 
+            <!-- Quick Symptom Presets -->
+            <div class="presets-section">
+                <span class="presets-label"><i class="fas fa-bolt" aria-hidden="true"></i> Quick presets:</span>
+                <div id="presetButtons" class="preset-buttons">
+                    <!-- Populated by question.js -->
+                </div>
+            </div>
+
+            <!-- Selected Symptoms Tray -->
             <div id="selectedSymptomsDisplay" class="selected-panel" aria-live="polite">
                 <div class="selected-header">
-                    <strong><i class="fas fa-clipboard-check" aria-hidden="true"></i> Selected Symptoms:</strong>
+                    <strong><i class="fas fa-clipboard-check" aria-hidden="true"></i> Selected Symptoms <span id="selectedCountBadge" class="count-badge">0</span></strong>
+                    <button type="button" id="clearBtnTop" class="link-clear-btn" style="display: none;">Clear all</button>
                 </div>
                 <div id="selectedTagsContainer" class="selected-tags">
-                    <span class="empty-hint">None selected yet. Tap symptoms below to begin.</span>
+                    <span class="empty-hint">None selected yet. Tap symptoms below or try a quick preset.</span>
+                </div>
+                <div id="urgentInlineBanner" class="urgent-inline" role="alert" style="display: none;">
+                    <i class="fas fa-exclamation-triangle" aria-hidden="true"></i>
+                    <span id="urgentInlineText"></span>
                 </div>
             </div>
 
+            <!-- Validation Error -->
             <div id="formError" class="form-error" role="alert" style="display: none;"></div>
 
+            <!-- Category Filter Tabs -->
+            <div id="categoryTabs" class="category-tabs" role="tablist" aria-label="Filter symptoms by body system">
+                <!-- Populated by question.js -->
+            </div>
+
+            <!-- Symptom Cards Grid -->
             <div id="symptomCategories" class="symptom-categories">
                 <!-- Populated dynamically by question.js -->
             </div>
 
-            <p id="noSearchResults" class="no-results" style="display: none;">
-                No symptoms match your search. Try another keyword.
-            </p>
+            <div id="noSearchResults" class="no-results" style="display: none;">
+                <i class="fas fa-search-minus" aria-hidden="true"></i>
+                <p>No symptoms matched your search.</p>
+                <button type="button" id="resetSearchBtn" class="btn-outline-sm">Show all symptoms</button>
+            </div>
 
-            <div class="button-group">
-                <button type="submit" id="analyzeBtn" class="btn btn-primary">
-                    <i class="fas fa-search-plus" aria-hidden="true"></i> Analyze Symptoms
-                </button>
-                <button type="button" id="clearBtn" class="btn btn-secondary">
-                    <i class="fas fa-trash-alt" aria-hidden="true"></i> Clear All
-                </button>
+            <div class="legend-row">
+                <span class="legend-item"><span class="urgent-dot" aria-hidden="true"></span> Marked urgent — seek prompt medical care if severe or sudden</span>
+            </div>
+
+            <!-- Live Preview & Sticky Action Bar -->
+            <div id="stickyActionBar" class="sticky-action-bar">
+                <div class="live-preview">
+                    <div class="preview-title" id="livePreviewTitle">Select 1 or more symptoms to preview matches</div>
+                    <div class="preview-sub" id="livePreviewSub">Weighted analysis across 45 conditions &amp; 35 symptoms</div>
+                </div>
+                <div class="sticky-buttons">
+                    <button type="button" id="clearBtn" class="btn btn-secondary">
+                        <i class="fas fa-trash-alt" aria-hidden="true"></i> Clear
+                    </button>
+                    <button type="submit" id="analyzeBtn" class="btn btn-primary">
+                        <i class="fas fa-arrow-right" aria-hidden="true"></i> Analyze Symptoms
+                    </button>
+                </div>
             </div>
 
             <div id="loadingSpinner" class="spinner" style="display: none;" role="status" aria-label="Analyzing symptoms"></div>
@@ -130,6 +180,7 @@
     </button>
 
     <script src="../js/username.js"></script>
+    <script src="../js/dataset.js"></script>
     <script src="../js/question.js"></script>
     <script src="../config/api-keys.js"></script>
     <script src="../js/chatbot.js?v=3"></script>

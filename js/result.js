@@ -86,6 +86,12 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    // Preserve selected symptoms when user clicks "Edit Symptoms"
+    const editSymptomsBtn = document.getElementById('editSymptomsBtn');
+    if (editSymptomsBtn) {
+        editSymptomsBtn.href = `question.html?symptoms=${encodeURIComponent(selectedSymptoms.join(','))}`;
+    }
+
     // Show urgent care alert if red-flag symptoms are present
     const urgentMatches = selectedSymptoms.filter(s => URGENT_SYMPTOMS.has(s));
     if (urgentMatches.length > 0) {
