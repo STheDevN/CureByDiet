@@ -25,7 +25,7 @@ const diseaseDatabase = {
     {
       id: 3,
       name: "Chronic Bronchitis",
-      symptoms: ["productive cough", "wheezing", "difficulty breathing", "chest pain", "fatigue"],
+      symptoms: ["productive cough", "wheezing", "difficulty breathing", "chest pain", "fatigue", "tobacco use"],
       dietPlan: {
         recommended: ["Omega-3 rich foods", "Citrus fruits", "Green tea", "Ginger", "Turmeric", "Warm fluids"],
         avoid: ["Dairy products", "Fried foods", "Processed foods", "Cold beverages", "Excessive salt", "Sulfite-containing foods"],
@@ -47,7 +47,7 @@ const diseaseDatabase = {
     {
       id: 5,
       name: "Asthma",
-      symptoms: ["wheezing", "difficulty breathing", "chest pain", "persistent cough", "shortness of breath"],
+      symptoms: ["wheezing", "difficulty breathing", "chest pain", "persistent cough", "dry cough", "shortness of breath"],
       dietPlan: {
         recommended: ["Vitamin D rich foods", "Magnesium sources", "Fruits high in vitamin C", "Beta-carotene foods", "Selenium-rich foods", "Omega-3s"],
         avoid: ["Sulfites", "Common allergens", "Processed foods", "Excessive dairy", "Gas-producing foods", "Food additives"],
@@ -124,7 +124,7 @@ const diseaseDatabase = {
     {
       id: 12,
       name: "COPD",
-      symptoms: ["difficulty breathing", "persistent cough", "wheezing", "fatigue", "chest pain", "productive cough"],
+      symptoms: ["difficulty breathing", "persistent cough", "wheezing", "fatigue", "chest pain", "productive cough", "tobacco use"],
       dietPlan: {
         recommended: ["High-calorie nutrient-dense foods", "Protein-rich foods", "Fruits and vegetables", "Whole grains", "Omega-3s", "Small frequent meals"],
         avoid: ["Gas-producing foods", "Excessive salt", "Fried foods", "Carbonated beverages", "Large meals", "Dairy if mucus-producing"],
@@ -135,7 +135,7 @@ const diseaseDatabase = {
     {
       id: 13,
       name: "Gastroesophageal Reflux Disease (GERD)",
-      symptoms: ["chest pain", "nausea", "persistent cough", "difficulty breathing", "abdominal pain"],
+      symptoms: ["chest pain", "nausea", "persistent cough", "dry cough", "difficulty breathing", "abdominal pain"],
       dietPlan: {
         recommended: ["Alkaline foods", "Lean proteins", "Complex carbs", "Non-citrus fruits", "Vegetables", "Ginger"],
         avoid: ["Citrus fruits", "Tomatoes", "Spicy foods", "Fatty foods", "Chocolate", "Coffee", "Alcohol"],
@@ -146,7 +146,7 @@ const diseaseDatabase = {
     {
       id: 14,
       name: "Hypothyroidism",
-      symptoms: ["fatigue", "unexplained weight loss", "constipation", "depression", "irregular heartbeat"],
+      symptoms: ["fatigue", "unexplained weight gain", "constipation", "depression", "irregular heartbeat"],
       dietPlan: {
         recommended: ["Iodine-rich foods", "Selenium sources", "Zinc-rich foods", "Tyrosine foods", "Iron", "B vitamins"],
         avoid: ["Soy products", "Cruciferous vegetables (raw)", "Gluten (if sensitive)", "Processed foods", "Excess fiber", "Sugar"],
@@ -245,7 +245,7 @@ const diseaseDatabase = {
     {
       id: 23,
       name: "Osteoporosis",
-      symptoms: ["chest pain", "fatigue", "loss of appetite"],
+      symptoms: ["bone pain", "back pain", "loss of height", "fatigue"],
       dietPlan: {
         recommended: ["Calcium-rich foods", "Vitamin D sources", "Protein", "Magnesium foods", "Vitamin K sources", "Phosphorus"],
         avoid: ["Excessive caffeine", "High sodium", "Alcohol excess", "Soft drinks", "Excessive protein", "Oxalate-rich foods"],
@@ -278,7 +278,7 @@ const diseaseDatabase = {
     {
       id: 26,
       name: "Bladder Cancer",
-      symptoms: ["blood in urine", "painful urination", "frequent urination", "fatigue", "unexplained weight loss"],
+      symptoms: ["blood in urine", "painful urination", "frequent urination", "fatigue", "unexplained weight loss", "tobacco use"],
       dietPlan: {
         recommended: ["Cruciferous vegetables", "Green tea", "Selenium foods", "Vitamin E sources", "Citrus fruits", "Water"],
         avoid: ["Processed meats", "Charred foods", "Excessive red meat", "Artificial sweeteners", "Alcohol excess", "Contaminated water"],
@@ -289,7 +289,7 @@ const diseaseDatabase = {
     {
       id: 27,
       name: "Rheumatoid Arthritis",
-      symptoms: ["fatigue", "fever", "loss of appetite", "chest pain", "mood swings"],
+      symptoms: ["joint pain", "fatigue", "fever", "loss of appetite", "mood swings"],
       dietPlan: {
         recommended: ["Omega-3 fatty acids", "Antioxidant-rich foods", "Whole grains", "Beans", "Nuts", "Olive oil"],
         avoid: ["Processed foods", "Sugar", "Saturated fats", "Omega-6 oils", "Excessive salt", "Red meat"],
@@ -344,7 +344,7 @@ const diseaseDatabase = {
     {
       id: 32,
       name: "Thyroid Cancer",
-      symptoms: ["fatigue", "unexplained weight loss", "difficulty breathing", "persistent cough"],
+      symptoms: ["fatigue", "unexplained weight loss", "difficulty breathing", "persistent cough", "dry cough"],
       dietPlan: {
         recommended: ["Iodine (controlled)", "Selenium", "Zinc", "Vitamin D", "Antioxidants", "Cruciferous vegetables"],
         avoid: ["Excessive iodine", "Soy during treatment", "Processed foods", "Excess sugar", "Alcohol", "Raw cruciferous near treatment"],
@@ -355,7 +355,7 @@ const diseaseDatabase = {
     {
       id: 33,
       name: "Psoriasis",
-      symptoms: ["fatigue", "mood swings", "anxiety", "depression"],
+      symptoms: ["skin rash", "joint pain", "fatigue", "mood swings"],
       dietPlan: {
         recommended: ["Omega-3 fatty acids", "Colorful vegetables", "Lean proteins", "Whole grains", "Probiotics", "Turmeric"],
         avoid: ["Red meat", "Dairy", "Nightshades", "Processed foods", "Gluten (for some)", "Alcohol"],
@@ -388,7 +388,7 @@ const diseaseDatabase = {
     {
       id: 36,
       name: "Emphysema",
-      symptoms: ["difficulty breathing", "persistent cough", "wheezing", "fatigue", "chest pain", "unexplained weight loss"],
+      symptoms: ["difficulty breathing", "persistent cough", "wheezing", "fatigue", "chest pain", "unexplained weight loss", "tobacco use"],
       dietPlan: {
         recommended: ["High-calorie foods", "Protein-rich foods", "Omega-3s", "Antioxidants", "Small frequent meals", "Nutritional supplements"],
         avoid: ["Gas-producing foods", "Large meals", "Excessive salt", "Empty calories", "Fried foods", "Carbonated beverages"],
@@ -432,7 +432,7 @@ const diseaseDatabase = {
     {
       id: 40,
       name: "Migraine",
-      symptoms: ["nausea", "fatigue", "mood swings", "anxiety"],
+      symptoms: ["headache", "nausea", "dizziness", "fatigue"],
       dietPlan: {
         recommended: ["Magnesium-rich foods", "Riboflavin sources", "Omega-3s", "Ginger", "Complex carbs", "Regular hydration"],
         avoid: ["Aged cheeses", "Processed meats", "MSG", "Artificial sweeteners", "Alcohol", "Chocolate"],
@@ -487,7 +487,7 @@ const diseaseDatabase = {
     {
       id: 45,
       name: "Chronic Sinusitis",
-      symptoms: ["persistent cough", "fatigue", "chest pain", "difficulty breathing"],
+      symptoms: ["headache", "persistent cough", "dry cough", "fatigue", "difficulty breathing"],
       dietPlan: {
         recommended: ["Warm fluids", "Vitamin C foods", "Zinc sources", "Probiotics", "Spicy foods (if tolerated)", "Garlic and onions"],
         avoid: ["Dairy products", "Sugar", "Alcohol", "Processed foods", "Cold beverages", "Allergen foods"],
@@ -498,104 +498,80 @@ const diseaseDatabase = {
   ]
 };
 
-// Symptom Analysis Function
-function analyzeSymptoms(selectedSymptoms) {
-  const matchedDiseases = [];
-  
-  diseaseDatabase.diseases.forEach(disease => {
-    const matchCount = disease.symptoms.filter(symptom => 
-      selectedSymptoms.includes(symptom)
-    ).length;
-    
-    if (matchCount > 0) {
-      const matchPercentage = (matchCount / disease.symptoms.length) * 100;
-      matchedDiseases.push({
-        ...disease,
-        matchCount,
-        matchPercentage: matchPercentage.toFixed(1)
-      });
+// Shared Weighted Symptom Analysis Function
+// Combines IDF-weighted disease coverage and user symptom coverage to reduce bias
+// toward diseases with very few symptoms or ubiquitous symptoms like "fatigue".
+function normalizeSymptoms(rawSymptoms) {
+  if (!Array.isArray(rawSymptoms)) return [];
+  const seen = new Set();
+  const normalized = [];
+  rawSymptoms.forEach(item => {
+    if (typeof item !== 'string') return;
+    const clean = item.trim().toLowerCase().replace(/\s+/g, ' ');
+    if (clean && !seen.has(clean)) {
+      seen.add(clean);
+      normalized.push(clean);
     }
   });
-  
-  // Sort by match percentage
-  return matchedDiseases.sort((a, b) => b.matchPercentage - a.matchPercentage);
+  return normalized;
 }
 
-// Implementation function for your form
-function submitSymptoms() {
-  const symptomSelect = document.getElementById('symptoms');
-  const selectedSymptoms = Array.from(symptomSelect.selectedOptions).map(option => option.value);
-  
-  if (selectedSymptoms.length === 0) {
-    alert('Please select at least one symptom');
-    return;
-  }
-  
-  // Show loading spinner
-  document.getElementById('loadingSpinner').style.display = 'block';
-  
-  // Analyze symptoms
-  const results = analyzeSymptoms(selectedSymptoms);
-  
-  // Display results (you'll need to create a results display function)
-  setTimeout(() => {
-    displayResults(results);
-    document.getElementById('loadingSpinner').style.display = 'none';
-  }, 1000);
-}
-
-// Display results function
-function displayResults(diseases) {
-  // Create results HTML
-  let resultsHTML = '<div class="results-container">';
-  resultsHTML += '<h2>Possible Conditions Based on Your Symptoms:</h2>';
-  
-  // Show top 5 matches
-  const topMatches = diseases.slice(0, 5);
-  
-  topMatches.forEach((disease, index) => {
-    resultsHTML += `
-      <div class="disease-card">
-        <h3>${index + 1}. ${disease.name} (${disease.matchPercentage}% match)</h3>
-        <div class="disease-details">
-          <h4>Matching Symptoms:</h4>
-          <p>${disease.symptoms.join(', ')}</p>
-          
-          <h4>Recommended Diet:</h4>
-          <ul>
-            ${disease.dietPlan.recommended.map(food => `<li>${food}</li>`).join('')}
-          </ul>
-          
-          <h4>Foods to Avoid:</h4>
-          <ul>
-            ${disease.dietPlan.avoid.map(food => `<li>${food}</li>`).join('')}
-          </ul>
-          
-          <h4>Meal Timing:</h4>
-          <p>${disease.dietPlan.mealTiming}</p>
-          
-          <h4>Lifestyle Recommendations:</h4>
-          <ul>
-            ${disease.lifestyle.map(tip => `<li>${tip}</li>`).join('')}
-          </ul>
-        </div>
-      </div>
-    `;
+function buildSymptomWeights() {
+  const totalDiseases = diseaseDatabase.diseases.length;
+  const docFreq = {};
+  diseaseDatabase.diseases.forEach(disease => {
+    new Set(disease.symptoms).forEach(symptom => {
+      docFreq[symptom] = (docFreq[symptom] || 0) + 1;
+    });
   });
-  
-  resultsHTML += '</div>';
-  
-  // Display results in your designated results area
-  // You'll need to add a div with id="resultsArea" to your HTML
-  document.getElementById('resultsArea').innerHTML = resultsHTML;
+
+  const weights = {};
+  Object.keys(docFreq).forEach(symptom => {
+    weights[symptom] = Math.log((totalDiseases + 1) / (docFreq[symptom] + 1)) + 1;
+  });
+  return weights;
 }
 
-// Clear selection function
-function clearSelection() {
-  document.getElementById('symptoms').selectedIndex = -1;
-  document.getElementById('selectedSymptoms').innerHTML = '';
-  document.getElementById('resultsArea').innerHTML = '';
+function analyzeSymptoms(rawSelectedSymptoms) {
+  const selectedSymptoms = normalizeSymptoms(rawSelectedSymptoms);
+  if (selectedSymptoms.length === 0) return [];
+
+  const weights = buildSymptomWeights();
+  const userTotalWeight = selectedSymptoms.reduce((sum, s) => sum + (weights[s] || 1), 0);
+  const matchedDiseases = [];
+
+  diseaseDatabase.diseases.forEach(disease => {
+    const matchingSymptoms = disease.symptoms.filter(s => selectedSymptoms.includes(s));
+    const matchCount = matchingSymptoms.length;
+    if (matchCount === 0) return;
+
+    const matchWeight = matchingSymptoms.reduce((sum, s) => sum + (weights[s] || 1), 0);
+    const diseaseTotalWeight = disease.symptoms.reduce((sum, s) => sum + (weights[s] || 1), 0);
+
+    const diseaseCoverage = matchWeight / diseaseTotalWeight;
+    const userCoverage = matchWeight / userTotalWeight;
+    // Harmonic mean (weighted F1-style score) balances disease completeness & user match
+    const weightedScore = (diseaseCoverage + userCoverage) > 0
+      ? (2 * diseaseCoverage * userCoverage) / (diseaseCoverage + userCoverage)
+      : 0;
+
+    matchedDiseases.push({
+      ...disease,
+      matchCount,
+      matchingSymptoms,
+      unmatchedSymptoms: disease.symptoms.filter(s => !selectedSymptoms.includes(s)),
+      matchPercentage: parseFloat((weightedScore * 100).toFixed(1))
+    });
+  });
+
+  return matchedDiseases.sort((a, b) => {
+    if (b.matchPercentage !== a.matchPercentage) return b.matchPercentage - a.matchPercentage;
+    if (b.matchCount !== a.matchCount) return b.matchCount - a.matchCount;
+    return a.name.localeCompare(b.name);
+  });
 }
 
-// Export for use in your project
-export { diseaseDatabase, analyzeSymptoms, submitSymptoms, displayResults, clearSelection };
+// Optional CommonJS export for Node-based tests (never breaks classic browser <script> tags)
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = { diseaseDatabase, analyzeSymptoms, normalizeSymptoms };
+}

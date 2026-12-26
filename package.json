@@ -1,0 +1,7 @@
+{
+  "name": "curebydiet",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "CureByDiet healthcare web application with symptom analyzer, diet plans, and AI health assistant."
+}

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Symptom Analyzer</title>
+    <title>Symptom Analyzer | CureByDiet</title>
     <link rel="stylesheet" href="../styles/question.css">
     <link rel="stylesheet" href="../styles/header.css">
     <link rel="stylesheet" href="../styles/footer.css">
@@ -29,60 +29,51 @@
             <i class="fas fa-bars"></i>
         </button>
     </nav>
-    <div class="container">
-        <h1>Cure by Diet: Symptom Analyzer</h1>
-        <p class="subtitle">Select your symptoms below to get an analysis of possible conditions, diet plans, and lifestyle recommendations.</p>
-        
-        <form id="symptomForm">
-            <div class="form-group">
-                <label for="symptoms">Select your symptoms (Hold Ctrl/Cmd to select multiple):</label>
-                <select id="symptoms" multiple>
-                    <option value="fatigue">Fatigue</option>
-                    <option value="unexplained weight loss">Unexplained Weight Loss</option>
-                    <option value="fever">Fever</option>
-                    <option value="night sweats">Night Sweats</option>
-                    <option value="loss of appetite">Loss of Appetite</option>
-                    <option value="chest pain">Chest Pain</option>
-                    <option value="shortness of breath">Shortness of Breath</option>
-                    <option value="irregular heartbeat">Irregular Heartbeat</option>
-                    <option value="swelling in ankles or legs">Swelling in Ankles or Legs</option>
-                    <option value="persistent cough">Persistent Cough</option>
-                    <option value="wheezing">Wheezing</option>
-                    <option value="difficulty breathing">Difficulty Breathing</option>
-                    <option value="productive cough">Productive Cough</option>
-                    <option value="dry cough">Dry Cough</option>
-                    <option value="nausea">Nausea</option>
-                    <option value="diarrhea">Diarrhea</option>
-                    <option value="constipation">Constipation</option>
-                    <option value="abdominal pain">Abdominal Pain</option>
-                    <option value="frequent urination">Frequent Urination</option>
-                    <option value="painful urination">Painful Urination</option>
-                    <option value="blood in urine">Blood in Urine</option>
-                    <option value="dark urine">Dark Urine</option>
-                    <option value="tobacco use">Tobacco Use</option>
-                    <option value="alcohol consumption">Alcohol Consumption</option>
-                    <option value="anxiety">Anxiety</option>
-                    <option value="depression">Depression</option>
-                    <option value="mood swings">Mood Swings</option>
-                </select>
+
+    <main class="container">
+        <h1>CureByDiet: Symptom Analyzer</h1>
+        <p class="subtitle">Tap all symptoms you're experiencing below to get weighted condition matches, tailored diet plans, and lifestyle recommendations.</p>
+
+        <form id="symptomForm" novalidate>
+            <div class="search-row">
+                <div class="search-box">
+                    <i class="fas fa-search" aria-hidden="true"></i>
+                    <input type="search" id="symptomSearch" placeholder="Search symptoms (e.g., fever, cough, headache)..." aria-label="Search symptoms">
+                </div>
+                <span id="selectedCountBadge" class="count-badge" aria-live="polite">0 selected</span>
             </div>
 
-            <div id="selectedSymptomsDisplay">
-                <strong>Selected:</strong> <span>None</span>
+            <div id="selectedSymptomsDisplay" class="selected-panel" aria-live="polite">
+                <div class="selected-header">
+                    <strong><i class="fas fa-clipboard-check" aria-hidden="true"></i> Selected Symptoms:</strong>
+                </div>
+                <div id="selectedTagsContainer" class="selected-tags">
+                    <span class="empty-hint">None selected yet. Tap symptoms below to begin.</span>
+                </div>
             </div>
+
+            <div id="formError" class="form-error" role="alert" style="display: none;"></div>
+
+            <div id="symptomCategories" class="symptom-categories">
+                <!-- Populated dynamically by question.js -->
+            </div>
+
+            <p id="noSearchResults" class="no-results" style="display: none;">
+                No symptoms match your search. Try another keyword.
+            </p>
 
             <div class="button-group">
-                <button type="button" id="analyzeBtn" class="btn btn-primary">
-                    <i>🔍</i> Analyze Symptoms
+                <button type="submit" id="analyzeBtn" class="btn btn-primary">
+                    <i class="fas fa-search-plus" aria-hidden="true"></i> Analyze Symptoms
                 </button>
                 <button type="button" id="clearBtn" class="btn btn-secondary">
-                    <i>🗑️</i> Clear
+                    <i class="fas fa-trash-alt" aria-hidden="true"></i> Clear All
                 </button>
             </div>
 
-            <div id="loadingSpinner" class="spinner" style="display: none;"></div>
+            <div id="loadingSpinner" class="spinner" style="display: none;" role="status" aria-label="Analyzing symptoms"></div>
         </form>
-    </div>
+    </main>
 
     <!-- Footer -->
     <footer id="about-section">
@@ -98,7 +89,7 @@
             </div>
             <div class="footer-section links">
                 <h2>Quick Links</h2>
-                <a href="about us.html">About Us</a>    
+                <a href="about us.html">About Us</a>
                 <a href="help.html">Help</a>
                 <a href="article.html">Article</a>
                 <a href="dietplan.html">Diet Plan</a>
@@ -116,6 +107,7 @@
             <p>&copy; 2024 CureByDiet. All rights reserved.</p>
         </div>
     </footer>
+
     <!-- Chatbot -->
     <div id="chatbot">
         <div class="chat-header">
@@ -126,21 +118,20 @@
         </div>
         <div id="chatMessages"></div>
         <div class="chat-input">
-            <input type="text" id="chatInput" placeholder="Ask me about health..." onkeypress="if(event.key==='Enter') sendMessage()">
+            <input type="text" id="chatInput" placeholder="Ask me about health...">
             <button class="send-btn" onclick="sendMessage()">
                 <i class="fas fa-paper-plane"></i>
             </button>
         </div>
     </div>
-    
+
     <button class="chat-toggle" onclick="toggleChat()">
         <i class="fas fa-comments"></i>
     </button>
 
-
     <script src="../js/username.js"></script>
     <script src="../js/question.js"></script>
     <script src="../config/api-keys.js"></script>
-    <script src="../js/chatbot.js?v=2"></script>
+    <script src="../js/chatbot.js?v=3"></script>
 </body>
 </html>
